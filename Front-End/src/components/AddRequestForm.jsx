@@ -299,7 +299,7 @@ function AddRequestForm() {
       {/* Priority */}
       <div className="mb-5">
         <label className="block text-sm font-medium mb-2">Priority <span className="text-red-500">*</span></label>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           {[
             { value: "Low", label: "● Low", color: "green", border: "border-green-400", bg: "bg-green-600", text: "text-green-600" },
             { value: "Medium", label: "● Medium", color: "yellow", border: "border-yellow-500", bg: "bg-yellow-400", text: "text-yellow-400" },

@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import PageLoader from "../components/ui/PageLoader";
 
 export default function MainLayout() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const location = useLocation();
 
   const headerConfig = {
@@ -74,16 +75,25 @@ export default function MainLayout() {
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      {/* ✅ DYNAMIC ROLE */}
-      <Sidebar role={role} />
+      {/* Mobile Sidebar Overlay */}
+      {isSidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-40 md:hidden transition-opacity"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
 
-      <div className="flex flex-col flex-1">
+      {/* ✅ DYNAMIC ROLE */}
+      <Sidebar role={role} isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
+
+      <div className="flex flex-col flex-1 min-w-0">
         <Header
           title={currentHeader.title}
           breadcrumb={currentHeader.breadcrumb}
           userName={userName}
           role={role}
           email={email}
+          setIsSidebarOpen={setIsSidebarOpen}
         />
 
         <main className="flex-1 p-6">

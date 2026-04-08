@@ -10,7 +10,7 @@ function Forgot_Password() {
     <div className="min-h-screen bg-gradient-to-tr from-[#F2F8FF] to-[#FFFFFF] flex w-full">
 
       {/* Left Section */}
-      <div className="w-1/2 min-h-screen flex flex-col items-center justify-between py-20">
+      <div className="hidden lg:flex lg:w-1/2 min-h-screen flex-col items-center justify-between py-20">
 
         {/* Top Content */}
         <div className="flex flex-col items-center text-center gap-5">
@@ -44,8 +44,8 @@ function Forgot_Password() {
       </div>
 
       {/* Right Section */}
-      <div className="w-1/2 flex items-center justify-center">
-        <form className="w-full max-w-xl bg-white rounded-lg p-8 shadow-lg space-y-6">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-4">
+        <form className="w-full max-w-xl bg-white rounded-lg p-6 sm:p-8 shadow-lg space-y-6">
 
           {/* Back to Login */}
           <div className="flex items-center gap-2 text-blue-500 cursor-pointer hover:underline text-sm">

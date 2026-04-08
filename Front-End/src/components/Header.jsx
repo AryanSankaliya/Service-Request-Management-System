@@ -13,6 +13,7 @@ import {
   FaCheckCircle,
   FaExclamationTriangle,
   FaTools,
+  FaBars,
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -24,6 +25,7 @@ export default function Header({
   userName = "User Name",
   role = "User",
   email = "user@example.com",
+  setIsSidebarOpen,
 }) {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -165,11 +167,20 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-30 w-full h-20 bg-white/80 backdrop-blur-md border-b border-gray-100 flex items-center justify-between px-8 shadow-sm transition-all duration-300">
+    <header className="sticky top-0 z-30 w-full h-20 bg-white/80 backdrop-blur-md border-b border-gray-100 flex items-center justify-between px-4 md:px-8 shadow-sm transition-all duration-300">
       {/* Left: Title + Breadcrumb */}
-      <div className="flex flex-col gap-0.5">
-        <h1 className="text-xl font-bold text-gray-800 tracking-tight">{title}</h1>
-        <nav className="flex items-center text-xs font-medium text-gray-500">
+      <div className="flex items-center gap-3">
+        {setIsSidebarOpen && (
+          <button 
+            className="md:hidden p-2 text-gray-500 hover:text-blue-600 hover:bg-gray-100 rounded-lg transition-colors"
+            onClick={() => setIsSidebarOpen(true)}
+          >
+            <FaBars className="text-xl" />
+          </button>
+        )}
+        <div className="flex flex-col gap-0.5 mt-0.5 hidden sm:flex">
+          <h1 className="text-xl font-bold text-gray-800 tracking-tight">{title}</h1>
+          <nav className="flex items-center text-xs font-medium text-gray-500">
           {breadcrumb.map((item, index) => (
             <span key={index} className="flex items-center">
               <span className={index === breadcrumb.length - 1 ? "text-blue-600" : "hover:text-blue-500 transition-colors"}>
@@ -179,6 +190,7 @@ export default function Header({
             </span>
           ))}
         </nav>
+        </div>
       </div>
 
       {/* Center: Search */}

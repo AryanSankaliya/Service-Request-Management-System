@@ -147,10 +147,10 @@ function Requestlist({ role }) {
 
   return (
     <>
-      <div className="w-full bg-white rounded-3xl shadow-md flex items-center justify-between p-4">
+      <div className="w-full bg-white rounded-3xl shadow-md flex flex-wrap items-center justify-between p-4 gap-4">
         {/* LEFT GROUP: Search */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 border-2 border-gray-300 rounded-full px-4 py-2 w-64 transition focus-within:border-teal-500">
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+          <div className="flex items-center gap-2 border-2 border-gray-300 rounded-full px-4 py-2 w-full sm:w-64 transition focus-within:border-teal-500">
             <FaSearch className="text-teal-400" />
             <input
               type="text"
@@ -162,20 +162,24 @@ function Requestlist({ role }) {
           </div>
 
           {/* RIGHT: Status Dropdown */}
-          <div className="flex gap-3">
-            <StatusDropdown value={statusFilter} onChange={setStatusFilter} />
+          <div className="flex gap-3 w-full sm:w-auto mt-2 sm:mt-0">
+            <div className="w-full sm:w-auto">
+              <StatusDropdown value={statusFilter} onChange={setStatusFilter} />
+            </div>
           </div>
         </div>
 
         {/* Delete All Button - Only for Hod/Admin */}
         {(role === "Hod" || role === "Admin") && (
-          <button
-            onClick={handleDeleteAll}
-            className="flex items-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-semibold rounded-full transition shadow-sm"
-          >
-            <FaTrashAlt className="w-3.5 h-3.5" />
-            Delete All Requests
-          </button>
+          <div className="w-full md:w-auto flex justify-end">
+            <button
+              onClick={handleDeleteAll}
+              className="flex items-center justify-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-semibold rounded-full transition shadow-sm w-full md:w-auto"
+            >
+              <FaTrashAlt className="w-3.5 h-3.5" />
+              Delete All Requests
+            </button>
+          </div>
         )}
       </div>
 

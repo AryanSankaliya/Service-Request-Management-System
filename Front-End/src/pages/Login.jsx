@@ -95,7 +95,7 @@ function Login() {
 
       <div className="min-h-screen bg-gradient-to-tr from-[#F2F8FF] to-[#FFFFFF] flex w-full">
       {/* Left Section */}
-      <div className="w-1/2 min-h-screen  flex flex-col items-center justify-between py-20">
+      <div className="hidden lg:flex lg:w-1/2 min-h-screen flex-col items-center justify-between py-20">
         <div className="flex flex-col items-center text-center gap-5">
           <div className="w-[96px] h-[96px] bg-gradient-to-br from-[#00b4d8] to-[#0077b6] rounded-2xl flex items-center justify-center shadow-md">
             <img
@@ -123,8 +123,8 @@ function Login() {
       </div>
 
       {/* Right Section */}
-      <div className="w-1/2 flex items-center justify-center">
-        <form className="w-full max-w-xl bg-white rounded-lg p-8 shadow-lg space-y-6">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-4">
+        <form className="w-full max-w-xl bg-white rounded-lg p-6 sm:p-8 shadow-lg space-y-6">
           <h4 className="text-2xl font-semibold">Welcome Back</h4>
           <p className="text-gray-600">Sign in to access your dashboard</p>
 
